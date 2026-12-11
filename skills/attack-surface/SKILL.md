@@ -13,21 +13,23 @@ disable-model-invocation: false
 
 # Attack Surface Scanner Skill
 
-When this skill is activated, execute the steps below **without extra questions**.
+When this skill is activated, avoid redundant setup questions, but do not perform network activity until authorization and the primary target have been verified.
 
 ## Mandatory execution rules
-1. Scan only domains the user owns or has explicit written permission to test.
-2. Never run brute-force, exploits, or destructive payloads; the scan is strictly read-only.
-3. Always resolve the project path first via `${ATTACK_SURFACE_HOME}`, `$(git rev-parse --show-toplevel)`, or `/opt/attack-surface`.
-4. Always bring up a dashboard on `127.0.0.1:8443` after a scan and share the link.
-5. If dependencies (nmap/python deps) are missing, install them with `pip` from `.venv` or use the Kali container.
+1. Scan only domains the user owns or has explicit written permission to test. If authorization is not established, stop and ask before any network request.
+2. Verify that the primary `-d` target is included in the written authorization. The current `--scope` implementation filters discovered subdomains, but automatically includes the primary target; it is not an authorization gate for that target.
+3. Do not describe the scanner as passive or strictly read-only. The baseline includes network probes and bounded active checks. The `--poc` option sends active TLS/HTTP/DNS probes, including a single deliberately invalid login attempt; the default critical-web phase also sends benign query-parameter probes. Optional API scanning and Nuclei templates can send additional active test requests.
+4. Red-team mapping (`--redteam`) creates recommendations; it does not itself execute exploit commands. Action Center background jobs require explicit operator approval. Terminal commands are pre-filled and still require the operator to press Enter. Never approve or run brute-force, exploit, credential-access, or destructive commands unless the user has explicitly authorized that exact test and target.
+5. Always resolve the project path first via `${ATTACK_SURFACE_HOME}`, `$(git rev-parse --show-toplevel)`, or `/opt/attack-surface`.
+6. Always bring up a dashboard on `127.0.0.1:8443` after a scan and share the link.
+7. If dependencies (nmap/python deps) are missing, install them with `pip` from `.venv` or use the Kali container.
 
 ## Step 1: Inspect the project
 ```bash
 cd ${ATTACK_SURFACE_HOME:-$(git rev-parse --show-toplevel 2>/dev/null || echo /opt/attack-surface)} && git status --short && ls attack_surface.py
 ```
 
-## Step 2: Run a full scan
+## Step 2: Run a full scan (only after the authorization checks above)
 ```bash
 cd ${ATTACK_SURFACE_HOME:-$(git rev-parse --show-toplevel 2>/dev/null || echo /opt/attack-surface)}
 nohup .venv/bin/python attack_surface.py -d <DOMAIN> --rate 5 --max-subdomains 50 \
