@@ -1,6 +1,8 @@
 # Demo: authorized surface review for sharifianshop.com
 
-## Read-only findings (verified)
+> Historical example only. These findings are not a live or continuous assessment and must be re-verified before operational use. The commands below make active network requests (including TLS negotiation and service/version probes); run them only when the target and those test methods are within current written authorization.
+
+## Findings recorded in the historical review
 - SPF present, DMARC missing -> email spoofing risk
 - TLS grade A (TLS 1.2/1.3 only, FS yes)
 - Multiple common ports exposed on shared IP (FTP/SSH/Telnet/MySQL/RDP/8080)
@@ -8,7 +10,7 @@
 - cPanel/WHM admin endpoints publicly reachable (login forms)
 - WP plugins disclosed (versions visible)
 
-## Safe PoC (copy/paste, non-destructive)
+## Bounded verification commands (active network requests)
 ```bash
 curl -sI https://sharifianshop.com/ | grep -iE 'hsts|content-security'
 curl -s -o /dev/null -w "%{http_code}\\n" https://sharifianshop.com/wp-content/debug.log
