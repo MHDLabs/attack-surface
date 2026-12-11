@@ -1,5 +1,7 @@
 # Attack Surface Scanner — Kali Linux Integration Proposal
 
+> **Status:** Historical integration proposal, not the current feature or support contract. Some capabilities listed below may be experimental, partial, manual-only, or disconnected from the normal scan pipeline. Check `README.md`, `attack_surface.py --help`, and the implementation before relying on any capability. All use remains subject to explicit written authorization and operator review.
+
 ## Summary
 
 **Attack Surface Scanner** is a comprehensive, modular attack-surface reconnaissance and red-team toolkit designed for Kali Linux. It discovers, analyzes, and maps the external attack surface of any domain, then provides actionable red-team paths with operator-in-the-loop automation.
