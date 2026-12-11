@@ -9,7 +9,7 @@
 A **modular, production-grade attack-surface reconnaissance and blue-team monitoring toolkit** for Kali Linux, Termux, and any modern Linux box.
 
 It maps the *external* attack surface of a domain — from subdomains and origin servers to exposed admin panels, half-installed CMS instances, cloud assets, APIs, and misconfigurations — and turns every finding into a dashboard-ready SOC artifact.  
-All checks are **read-only and operator-gated**: no brute force, no exploitation, no payload execution.
+The baseline scanner performs network reconnaissance and bounded active probes; it is not entirely passive or read-only. Optional API scanning includes fuzzing, and Nuclei/templates may send active test requests. Red-team mapping does not itself run exploits. Action Center commands require explicit operator approval before execution, while pre-filled terminal commands still require the operator to press Enter. These workflows can be intrusive and must only be used within written authorization.
 
 ---
 
@@ -159,8 +159,8 @@ Install/copy it into your skill discovery directory (e.g. `~/.config/opencode/sk
 ## ⚖️ Ethics & Legal
 
 > **Only scan systems you own or have explicit written permission to test.**
-> The scope module (`--scope targets.txt`) technically enforces your authorization list.  
-> Active checks are strictly non-destructive: no brute force, no exploitation, no payload execution.
+> `--scope targets.txt` filters discovered subdomains against the supplied patterns, but the primary `-d` target is automatically included even when it is absent from that file. The option is an operational filter, not proof of authorization or a complete enforcement boundary. Verify the primary target and every allowed suffix against the written engagement scope yourself.
+> The default pipeline includes network probes and selected bounded active checks. Optional API fuzzing and template scans can send additional test requests. Action Center execution requires explicit operator approval; terminal commands are pre-filled but are not run until the operator presses Enter. No automatic exploit execution is claimed, and operator-selected tools may be intrusive or destructive.
 
 ---
 
